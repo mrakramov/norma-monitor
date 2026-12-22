@@ -3,7 +3,9 @@
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useState } from "react";
+import DemoNotice from "@/components/DemoNotice";
 import { useAuth } from "@/lib/auth";
+import { DEMO } from "@/lib/demo";
 
 function LoginForm() {
   const { login } = useAuth();
@@ -51,6 +53,7 @@ function LoginForm() {
 }
 
 export default function LoginPage() {
+  if (DEMO) return <DemoNotice what="Кириш" />;
   return (
     <div className="wrap" style={{ maxWidth: 440 }}>
       <Suspense>

@@ -3,9 +3,16 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import DemoNotice from "@/components/DemoNotice";
 import { useAuth } from "@/lib/auth";
+import { DEMO } from "@/lib/demo";
 
 export default function RegisterPage() {
+  if (DEMO) return <DemoNotice what="Рўйхатдан ўтиш" />;
+  return <RegisterForm />;
+}
+
+function RegisterForm() {
   const { register } = useAuth();
   const router = useRouter();
   const [form, setForm] = useState({ email: "", password: "", full_name: "", organization: "" });

@@ -1,14 +1,23 @@
 import type { NextConfig } from "next";
 
-// The browser talks to /api/* on the same origin; Next.js forwards it to the
-// backend, so no CORS setup is needed in production.
+// Two builds from one codebase:
+// - normal: Next.js server; /api/* is forwarded to the backend (no CORS needed)
+// - demo (NEXT_PUBLIC_DEMO=1): static files for GitHub Pages, no backend
+const DEMO = process.env.NEXT_PUBLIC_DEMO === "1";
 const API_URL = process.env.API_URL || "http://localhost:8000";
 
-const nextConfig: NextConfig = {
-  output: "standalone",
-  async rewrites() {
-    return [{ source: "/api/:path*", destination: `${API_URL}/api/:path*` }];
-  },
-};
+const nextConfig: NextConfig = DEMO
+  ? {
+      output: "export",
+      basePath: process.env.NEXT_PUBLIC_BASE_PATH || "",
+      trailingSlash: true,
+      images: { unoptimized: true },
+    }
+  : {
+      output: "standalone",
+      async rewrites() {
+        return [{ source: "/api/:path*", destination: `${API_URL}/api/:path*` }];
+      },
+    };
 
 export default nextConfig;

@@ -3,22 +3,26 @@ import { notFound } from "next/navigation";
 import { DeadlineBadge, RouteBadge } from "@/components/DocCard";
 import DetailedView from "@/components/DetailedView";
 import { uzDate } from "@/lib/format";
-import { serverGet } from "@/lib/server";
-import type { DocumentDetail } from "@/lib/types";
+import { DEMO } from "@/lib/demo";
+import { demoDocuments } from "@/lib/demo-server";
+import { getDocument } from "@/lib/server";
 
-export const dynamic = "force-dynamic";
+// Demo build: every page is pre-rendered. Server build: rendered on request.
+export async function generateStaticParams() {
+  return DEMO ? demoDocuments().map((d) => ({ id: String(d.id) })) : [];
+}
 
 type Props = { params: Promise<{ id: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
-  const doc = await serverGet<DocumentDetail>(`/documents/${Number(id)}`);
+  const doc = await getDocument(Number(id));
   return { title: doc?.headline || doc?.title || "Ҳужжат" };
 }
 
 export default async function DocumentPage({ params }: Props) {
   const { id } = await params;
-  const doc = await serverGet<DocumentDetail>(`/documents/${Number(id)}`);
+  const doc = await getDocument(Number(id));
   if (!doc) notFound();
   const short = doc.short;
 
@@ -58,7 +62,7 @@ export default async function DocumentPage({ params }: Props) {
         </section>
       )}
 
-      <DetailedView docId={doc.id} />
+      <DetailedView docId={doc.id} demoDetailed={DEMO ? doc.detailed : null} />
 
       {doc.ai_generated && (
         <div className="notice warn small">

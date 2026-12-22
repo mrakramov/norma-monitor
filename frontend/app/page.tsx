@@ -1,13 +1,14 @@
 import Link from "next/link";
+import DemoHome from "@/components/DemoHome";
 import DocCard from "@/components/DocCard";
+import { DEMO } from "@/lib/demo";
 import { serverGet } from "@/lib/server";
 import type { DocumentCard, Page, Sector } from "@/lib/types";
-
-export const dynamic = "force-dynamic";
 
 type Search = { route?: string; q?: string; sector?: string; page?: string };
 
 export default async function Home({ searchParams }: { searchParams: Promise<Search> }) {
+  if (DEMO) return <DemoHome />;
   const sp = await searchParams;
   const route = sp.route === "ADOPTED" || sp.route === "DRAFT" ? sp.route : "";
   const page = Math.max(1, Number(sp.page) || 1);

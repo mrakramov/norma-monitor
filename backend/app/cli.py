@@ -5,6 +5,7 @@
     python -m app.cli collect lex|regulation [--ids ID ...]
     python -m app.cli process [--limit N]    # AI drafts for new documents
     python -m app.cli eval [--retrieval-only] [--min 0.9]
+    python -m app.cli export-demo ../frontend/public/demo
 
 `collect` and `process` are meant for cron (e.g. every 30 minutes).
 """
@@ -39,6 +40,8 @@ def main(argv: list[str] | None = None) -> int:
     e.add_argument("--file", default="eval/questions.json")
     e.add_argument("--retrieval-only", action="store_true", help="use the keywords in the file, no API calls")
     e.add_argument("--min", type=float, default=0.0, help="exit with an error below this hit@5")
+    x = sub.add_parser("export-demo", help="static JSON for the GitHub Pages demo")
+    x.add_argument("out_dir")
     args = p.parse_args(argv)
 
     db = SessionLocal()
@@ -67,6 +70,10 @@ def main(argv: list[str] | None = None) -> int:
             from app.services.pipeline import process_pending
 
             print(f"processed: {process_pending(db, limit=args.limit)}")
+        elif args.cmd == "export-demo":
+            from app.services.demo_export import export_demo
+
+            print(f"exported: {export_demo(db, args.out_dir)}")
         elif args.cmd == "eval":
             from app.ai.evaluate import run_eval
 

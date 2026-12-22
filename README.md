@@ -8,6 +8,19 @@ Norma-huquqiy hujjatlar (NHH) va ularning loyihalarini kuzatib, biznes va davlat
 
 Telegram bot keyingi bosqichda shu API ustiga quriladi.
 
+## Demo (GitHub Pages)
+
+Ochiq saytning statik demo versiyasi: https://mrakramov.github.io/norma-monitor/
+
+Demoda 20 ta real hujjat bo'yicha qisqa va batafsil xulosalar hamda qidiruv ishlaydi. Server, baza va Claude esa ishlamaydi, shuning uchun kabinet, savol-javob va muharrir paneli o'rnida izoh chiqadi.
+
+Demo `.github/workflows/pages.yml` orqali har push'da va har kuni qayta quriladi. Lokal yig'ish:
+
+```bash
+cd backend && python -m app.cli export-demo ../frontend/public/demo
+cd ../frontend && NEXT_PUBLIC_DEMO=1 NEXT_PUBLIC_BASE_PATH=/norma-monitor npm run build   # natija: out/
+```
+
 ## Qanday ishlaydi
 
 ```

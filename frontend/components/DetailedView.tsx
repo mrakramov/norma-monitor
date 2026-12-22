@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { api } from "@/lib/api";
 import { isEditor, useAuth } from "@/lib/auth";
 import { PASSPORT_LABELS } from "@/lib/format";
+import { DEMO } from "@/lib/demo";
 import type { Detailed, DocumentDetail } from "@/lib/types";
 
 export function DetailedBody({ detailed }: { detailed: Detailed }) {
@@ -35,7 +36,7 @@ export function DetailedBody({ detailed }: { detailed: Detailed }) {
 }
 
 /** The detailed summary needs a paid plan, so it is loaded with the user's token. */
-export default function DetailedView({ docId }: { docId: number }) {
+export default function DetailedView({ docId, demoDetailed = null }: { docId: number; demoDetailed?: Detailed | null }) {
   const { user, ready } = useAuth();
   const [doc, setDoc] = useState<DocumentDetail | null>(null);
 
@@ -44,6 +45,16 @@ export default function DetailedView({ docId }: { docId: number }) {
     api<DocumentDetail>(`/documents/${docId}`).then(setDoc).catch(() => setDoc(null));
   }, [docId, user, ready]);
 
+  if (DEMO) {
+    if (!demoDetailed) return null;
+    return (
+      <div>
+        <h2 style={{ marginTop: 8 }}>Батафсил хулоса</h2>
+        <p className="muted small">Демода батафсил хулоса ҳамма учун очиқ; платформада у пулли тарифларда очилади.</p>
+        <DetailedBody detailed={demoDetailed} />
+      </div>
+    );
+  }
   if (!ready) return null;
   if (doc?.detailed) {
     return (

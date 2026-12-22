@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { isEditor, useAuth } from "@/lib/auth";
+import { DEMO } from "@/lib/demo";
 
 export default function Header() {
   const { user, ready, logout } = useAuth();
@@ -19,11 +20,13 @@ export default function Header() {
         </Link>
         <nav className="nav" aria-label="Асосий меню">
           <Link href="/" className={active("/")}>Таҳлиллар</Link>
-          {user && <Link href="/kabinet" className={active("/kabinet")}>Кабинет</Link>}
-          {isEditor(user) && <Link href="/admin" className={active("/admin")}>Муҳаррир</Link>}
+          {(user || DEMO) && <Link href="/kabinet" className={active("/kabinet")}>Кабинет</Link>}
+          {(isEditor(user) || DEMO) && <Link href="/admin" className={active("/admin")}>Муҳаррир</Link>}
         </nav>
         <div className="nav-user">
-          {!ready ? null : user ? (
+          {DEMO ? (
+            <span className="badge badge-warn">Демо</span>
+          ) : !ready ? null : user ? (
             <>
               <span className="muted small">{user.full_name || user.email}</span>
               <button
