@@ -1,0 +1,14 @@
+[
+ {"question": "Давлат харидларида техник топшириқ экспертизаси қачондан бошланади?", "keywords": ["davlat xarid", "ekspertiza", "texnik topshiriq"], "expected": ["ПҚ-411"]},
+ {"question": "kredit reklamasida qanday ogohlantirish majburiy bo'ldi?", "keywords": ["kredit", "reklama", "ogohlantirish"], "expected": ["ЎРҚ-1187"]},
+ {"question": "Иссиқхоналар солиқдан озод қилинадими?", "keywords": ["issiqxona", "soliq", "ozod"], "expected": ["ID-40060"]},
+ {"question": "Ўзини ўзи банд қилганлар ижтимоий суғурта тўлайдими?", "keywords": ["ijtimoiy sugurta", "ozini ozi band", "yakka tartibdagi"], "expected": ["ID-39591"]},
+ {"question": "Франчайзинг шартномасини рўйхатдан ўтказиш бекор қилинадими?", "keywords": ["franchayzing", "royxat"], "expected": ["ID-40238"]},
+ {"question": "Оқ шакар импорти квотаси қандай тақсимланади?", "keywords": ["shakar", "import", "kvota"], "expected": ["ID-39990"]},
+ {"question": "Енгил саноатга қандай имтиёзлар берилди?", "keywords": ["yengil sanoat", "imtiyoz", "kredit tatili"], "expected": ["ПҚ-407"]},
+ {"question": "Давлат харидларида аффилланганлик қандай аниқланади?", "keywords": ["affillangan", "manfaatlar toqnashuvi", "davlat xarid"], "expected": ["ВМҚ-653"]},
+ {"question": "ishga olishda kamsitish va shilqimlik bo'yicha nima o'zgardi?", "keywords": ["kamsitish", "shilqimlik", "mehnat kodeksi"], "expected": ["ЎРҚ-1189"]},
+ {"question": "Энергия аудити ким учун мажбурий бўлиши мумкин?", "keywords": ["energiya audit", "energiya menejment"], "expected": ["ID-40274"]},
+ {"question": "Бозор ташкил этиш учун ҳокимлик қарори керакми?", "keywords": ["bozor", "savdo majmua", "hokimlik"], "expected": ["ID-39897"]},
+ {"question": "Ер қаъри участкалари кадастр квадратлари нима?", "keywords": ["yer qari", "kadastr kvadrat"], "expected": ["ID-39864"]}
+]
