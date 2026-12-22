@@ -1,6 +1,9 @@
 import os
 
-os.environ.setdefault("DATABASE_URL", "postgresql+psycopg://norma:norma@localhost:5432/norma_test")
+# Tests always use their own database (they drop and recreate its schema).
+os.environ["DATABASE_URL"] = os.environ.get(
+    "TEST_DATABASE_URL", "postgresql+psycopg://norma:norma@localhost:5432/norma_test"
+)
 os.environ.setdefault("JWT_SECRET", "test-secret-that-is-long-enough-for-hs256")
 os.environ["ANTHROPIC_API_KEY"] = ""  # tests never call the real API
 os.environ.setdefault("PUBLIC_SITE_URL", "https://normamonitor.test")
