@@ -13,6 +13,12 @@ from app.models import DocStatus, Document, ReviewEvent, Summary, SummaryStatus,
 from app.services.ingest import index_summary
 
 
+def first_answer(short: dict | None) -> str:
+    answers = (short or {}).get("answers") or []
+    first = answers[0] if answers else {}
+    return first.get("answer", "") if isinstance(first, dict) else str(first)
+
+
 def approved_summary(db: Session, doc_id: int) -> Summary | None:
     return db.scalar(
         select(Summary)

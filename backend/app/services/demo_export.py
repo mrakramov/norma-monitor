@@ -14,7 +14,7 @@ from sqlalchemy.orm import Session
 
 from app.models import DocStatus, Document, Sector
 from app.schemas import DocumentDetail, SectorOut, ShortSummary
-from app.services.summaries import approved_summary
+from app.services.summaries import approved_summary, first_answer
 from app.text.translit import canonical
 
 
@@ -37,6 +37,7 @@ def export_demo(db: Session, out_dir: str) -> int:
         d = DocumentDetail.model_validate(doc)
         d.short = ShortSummary.model_validate(s.short or {})
         d.headline = d.short.headline
+        d.excerpt = first_answer(s.short)
         d.telegram_text = s.telegram_text
         d.detailed = s.detailed
         d.detailed_locked = False

@@ -41,9 +41,9 @@ function SectorPicker() {
   }
 
   return (
-    <div className="wrap stack">
-      <h1>Соҳаларингизни танланг</h1>
-      <p className="muted">
+    <div className="stack">
+      <h1 className="page-h">Соҳаларингизни танланг</h1>
+      <p className="page-sub">
         Лента ва ёрдамчи шу соҳалар бўйича янги ҳужжатларни биринчи кўрсатади. Тарифингиз бўйича {limit} тагача соҳа.
       </p>
       <div className="sector-pick">
@@ -51,8 +51,7 @@ function SectorPicker() {
           <label key={s.id} className={picked.includes(s.id) ? "on" : ""}>
             <input type="checkbox" checked={picked.includes(s.id)} onChange={() => toggle(s.id)} />
             <span>
-              <strong>{s.name}</strong>
-              <br />
+              <strong style={{ display: "block", marginBottom: 2 }}>{s.name}</strong>
               <span className="muted small">{s.description}</span>
             </span>
           </label>
@@ -60,7 +59,7 @@ function SectorPicker() {
       </div>
       {error && <div className="notice error">{error}</div>}
       <div className="row">
-        <button className="btn" onClick={save} disabled={busy}>Сақлаш</button>
+        <button className="btn lg" onClick={save} disabled={busy}>Сақлаш</button>
         <span className="muted small">Танланди: {picked.length} / {limit}</span>
       </div>
     </div>

@@ -32,6 +32,7 @@ export interface DocumentCard {
   discussion_end: string | null;
   sectors: Sector[];
   headline: string;
+  excerpt: string;
 }
 
 export interface ShortSummary {

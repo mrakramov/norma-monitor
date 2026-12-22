@@ -3,13 +3,18 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import AuthFrame from "@/components/AuthFrame";
 import DemoNotice from "@/components/DemoNotice";
 import { useAuth } from "@/lib/auth";
 import { DEMO } from "@/lib/demo";
 
 export default function RegisterPage() {
   if (DEMO) return <DemoNotice what="Рўйхатдан ўтиш" />;
-  return <RegisterForm />;
+  return (
+    <AuthFrame>
+      <RegisterForm />
+    </AuthFrame>
+  );
 }
 
 function RegisterForm() {
@@ -35,32 +40,31 @@ function RegisterForm() {
   }
 
   return (
-    <div className="wrap" style={{ maxWidth: 480 }}>
-      <form className="card" onSubmit={submit}>
-        <h1>Рўйхатдан ўтиш</h1>
-        <p className="muted small">Бепул тарифда қисқа хулосалар, битта соҳа бўйича лента ва кунига 5 та савол.</p>
-        <div className="field">
+    <div className="auth-card">
+      <h2>Рўйхатдан ўтиш</h2>
+      <p className="lead">Бепул тарифда қисқа хулосалар, битта соҳа бўйича лента ва кунига 5 та савол.</p>
+      <form onSubmit={submit}>
+        <div>
           <label htmlFor="full_name">Исм-шарифингиз</label>
           <input id="full_name" value={form.full_name} onChange={set("full_name")} autoComplete="name" />
         </div>
-        <div className="field">
+        <div>
           <label htmlFor="organization">Ташкилот</label>
           <input id="organization" value={form.organization} onChange={set("organization")} autoComplete="organization" />
         </div>
-        <div className="field">
+        <div>
           <label htmlFor="email">Электрон почта</label>
           <input id="email" type="email" required value={form.email} onChange={set("email")} autoComplete="email" />
         </div>
-        <div className="field">
+        <div>
           <label htmlFor="password">Парол (камида 8 белги)</label>
           <input id="password" type="password" required minLength={8} value={form.password} onChange={set("password")} autoComplete="new-password" />
         </div>
-        {error && <div className="notice error" style={{ marginTop: 14 }}>{error}</div>}
-        <div className="row" style={{ marginTop: 18 }}>
-          <button className="btn" disabled={busy}>{busy ? "Кутинг…" : "Рўйхатдан ўтиш"}</button>
-          <span className="muted small">
-            Ҳисобингиз борми? <Link href="/kirish">Кириш</Link>
-          </span>
+        {error && <div className="notice error">{error}</div>}
+        <button className="btn block lg" disabled={busy}>{busy ? "Кутинг…" : "Рўйхатдан ўтиш"}</button>
+        <div className="auth-links">
+          <span className="muted">Ҳисобингиз борми?</span>
+          <Link href="/kirish">Кириш</Link>
         </div>
       </form>
     </div>

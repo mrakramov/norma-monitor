@@ -11,6 +11,13 @@ export function uzDate(iso: string | null | undefined): string {
   return `${y} йил ${d} ${MONTHS[m - 1]}`;
 }
 
+/** "2026-12-15" -> "15.12.2026" */
+export function shortDate(iso: string | null | undefined): string {
+  if (!iso) return "";
+  const [y, m, d] = iso.slice(0, 10).split("-");
+  return `${d}.${m}.${y}`;
+}
+
 export function daysLeft(iso: string | null | undefined): number | null {
   if (!iso) return null;
   const end = new Date(`${iso.slice(0, 10)}T23:59:59`);

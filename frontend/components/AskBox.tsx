@@ -44,8 +44,8 @@ export default function AskBox() {
   }
 
   return (
-    <section className="card stack" aria-labelledby="ask-h">
-      <h2 id="ask-h">Саволингизни ёзинг</h2>
+    <section className="card stack ask" aria-labelledby="ask-h">
+      <h2 id="ask-h" className="card-h">Ёрдамчидан сўранг</h2>
       <p className="muted small">
         Ёрдамчи фақат платформадаги расмий ҳужжатлар ва тасдиқланган хулосалардан жавоб беради ва манбани кўрсатади.
         Аввал танлаган соҳаларингиз бўйича қидиради.
@@ -67,8 +67,8 @@ export default function AskBox() {
         <div className="row">
           <button className="btn" disabled={busy || question.trim().length < 3}>{busy ? "Қидирилмоқда…" : "Сўраш"}</button>
           {user?.can_read_detailed && (
-            <label className="row small" style={{ fontWeight: 400, margin: 0, gap: 6 }}>
-              <input type="checkbox" checked={deep} onChange={(e) => setDeep(e.target.checked)} style={{ width: "auto" }} />
+            <label className="check small">
+              <input type="checkbox" checked={deep} onChange={(e) => setDeep(e.target.checked)} />
               Чуқур таҳлил (секинроқ)
             </label>
           )}
@@ -77,7 +77,7 @@ export default function AskBox() {
       {!result && !busy && (
         <div className="chips">
           {EXAMPLES.map((q) => (
-            <button key={q} className="chip" style={{ border: 0, cursor: "pointer" }} onClick={() => { setQuestion(q); ask(q); }}>
+            <button key={q} type="button" className="chip" onClick={() => { setQuestion(q); ask(q); }}>
               {q}
             </button>
           ))}
@@ -89,9 +89,9 @@ export default function AskBox() {
           <div className={`notice ${result.found ? "info" : "warn"} answer`}>{result.answer}</div>
           {result.sources.length > 0 && (
             <div className="stack">
-              <h3>Манбалар</h3>
+              <h3 style={{ fontSize: 15, margin: "8px 0 0" }}>Манбалар</h3>
               {result.sources.map((s) => (
-                <div key={s.n} className="source">
+                <div key={s.n} className={`source ${s.route === "DRAFT" ? "draft" : ""}`}>
                   <strong>[{s.n}]</strong>{" "}
                   <Link href={`/hujjat/${s.document_id}`}>
                     {s.kind} {s.number}

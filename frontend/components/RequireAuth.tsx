@@ -20,9 +20,7 @@ function Guard({ children, editor }: { children: React.ReactNode; editor: boolea
     if (ready && !user) router.replace(`/kirish?next=${encodeURIComponent(path)}`);
   }, [ready, user, router, path]);
 
-  if (!ready || !user) return <div className="wrap muted">Юкланмоқда…</div>;
-  if (editor && !isEditor(user)) {
-    return <div className="wrap"><div className="notice error">Бу бўлим фақат муҳаррирлар учун.</div></div>;
-  }
+  if (!ready || !user) return <p className="muted">Юкланмоқда…</p>;
+  if (editor && !isEditor(user)) return <div className="notice error">Бу бўлим фақат муҳаррирлар учун.</div>;
   return <>{children}</>;
 }

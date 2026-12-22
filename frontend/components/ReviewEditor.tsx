@@ -50,7 +50,7 @@ function Review() {
     });
   }, [id]);
 
-  if (!data || !detailed || !short) return <div className="wrap muted">Юкланмоқда…</div>;
+  if (!data || !detailed || !short) return <p className="muted">Юкланмоқда…</p>;
   const s = data.summary;
   const doc = data.document;
   const errors = s.issues.filter((i) => i.level === "error").length;
@@ -108,21 +108,21 @@ function Review() {
   };
 
   return (
-    <div className="wrap stack">
+    <div className="stack">
       <div className="row">
-        <Link href="/admin" className="small">← Навбатга қайтиш</Link>
+        <Link href="/admin" className="back-link" style={{ margin: 0 }}>← Навбатга қайтиш</Link>
         <span className="spacer" />
         <RouteBadge route={doc.route} />
         <span className="small muted">
           {doc.number} · версия {s.version} · {s.status} · {s.model}
         </span>
       </div>
-      <h1>{doc.title || doc.number}</h1>
+      <h1 className="page-h" style={{ fontSize: 26 }}>{doc.title || doc.number}</h1>
 
       <div className="grid-2" style={{ alignItems: "start" }}>
         <div className="stack">
           <section className="card stack">
-            <h2>Қисқа хулоса (Telegram)</h2>
+            <h2 className="card-h">Қисқа хулоса (Telegram)</h2>
             <IssueList issues={s.issues} field="short" />
             <div>
               <label>Сарлавҳа ({short.headline.length}/90)</label>
@@ -150,12 +150,12 @@ function Review() {
             ))}
             <details>
               <summary className="small">Telegram пост кўриниши (сақлангандан кейин янгиланади)</summary>
-              <div className="tg-preview" dangerouslySetInnerHTML={{ __html: s.telegram_text.replace(/\n/g, "<br/>") }} />
+              <div className="tg-bubble" dangerouslySetInnerHTML={{ __html: s.telegram_text.replace(/\n/g, "<br/>") }} />
             </details>
           </section>
 
           <section className="card stack">
-            <h2>Батафсил хулоса</h2>
+            <h2 className="card-h">Батафсил хулоса</h2>
             <h3>Паспорт</h3>
             {Object.entries(detailed.passport).map(([k, v]) => (
               <div key={k}>
@@ -183,7 +183,7 @@ function Review() {
 
         <div className="stack sticky">
           <section className="card stack">
-            <h2>Қарор</h2>
+            <h2 className="card-h">Қарор</h2>
             {errors > 0 ? (
               <div className="notice error small">{errors} та хато бор. Тузатиб сақланг ёки масъулиятни олиб тасдиқланг.</div>
             ) : (
@@ -210,7 +210,7 @@ function Review() {
             </div>
           </section>
           <section className="card">
-            <h2>Ҳужжат матни</h2>
+            <h2 className="card-h">Ҳужжат матни</h2>
             <p className="small">
               <a href={doc.url} target="_blank" rel="noreferrer">{doc.url}</a>
             </p>

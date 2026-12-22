@@ -13,7 +13,7 @@ from app.deps import can_read_detailed, current_user, optional_user, question_li
 from app.models import DocStatus, Document, QueryLog, Route, Sector, User, document_sectors
 from app.schemas import AskIn, AskOut, DocumentCard, DocumentDetail, FeedbackIn, Page, SectorOut, ShortSummary
 from app.services.search import search_document_ids
-from app.services.summaries import approved_summary
+from app.services.summaries import approved_summary, first_answer
 
 router = APIRouter(tags=["documents"])
 
@@ -26,7 +26,9 @@ def sectors(db: Session = Depends(get_db)):
 def _card(db: Session, doc: Document) -> DocumentCard:
     card = DocumentCard.model_validate(doc)
     s = approved_summary(db, doc.id)
-    card.headline = (s.short or {}).get("headline", "") if s else ""
+    if s:
+        card.headline = (s.short or {}).get("headline", "")
+        card.excerpt = first_answer(s.short)
     return card
 
 

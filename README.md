@@ -4,7 +4,7 @@ Norma-huquqiy hujjatlar (NHH) va ularning loyihalarini kuzatib, biznes va davlat
 
 - **Backend:** Python, FastAPI, PostgreSQL.
 - **AI qismi:** Claude. Hujjatni sohaga ajratadi, "xulosa namunalari v2" bo'yicha batafsil va qisqa xulosa yozadi, skan PDF'ni o'qiydi va savollarga manba ko'rsatib javob beradi.
-- **Frontend:** Next.js. Unda ochiq sayt, foydalanuvchi kabineti va muharrir paneli bor.
+- **Frontend:** Next.js. Unda ochiq sayt, foydalanuvchi kabineti va muharrir paneli bor. Dizayn prototip 3.0 dagi «Ҳошия» tizimiga asoslangan: Source Serif + Golos Text shriftlari, hoshiyali hujjat varag'i, loyiha uzuq sariq chiziq va qabul qilingan hujjat yaxlit yashil chiziq bilan belgilanadi. Yorug', qorong'i va tizim mavzulari bor.
 
 Telegram bot keyingi bosqichda shu API ustiga quriladi.
 

@@ -73,6 +73,7 @@ class DocumentCard(ORM):
     discussion_end: date | None
     sectors: list[SectorOut]
     headline: str = ""
+    excerpt: str = ""  # first answer of the short summary
 
 
 class DocumentDetail(DocumentCard):

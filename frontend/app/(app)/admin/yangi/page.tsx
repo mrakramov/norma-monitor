@@ -47,19 +47,19 @@ function NewDocument() {
   }
 
   return (
-    <div className="wrap narrow">
+    <div style={{ maxWidth: 860 }}>
+      <h1 className="page-h">Ҳужжат қўшиш</h1>
       <form className="card stack" onSubmit={submit}>
-        <h1>Ҳужжат қўшиш</h1>
-        <p className="muted small">
+        <p className="muted small" style={{ margin: 0 }}>
           Ҳужжат қўшилгач, Claude уни соҳага ажратади ва намуна бўйича батафсил ва қисқа хулоса қораламасини ёзади.
           Қоралама кўрик навбатига тушади. Скан PDF ҳам қабул қилинади.
         </p>
         <div className="row">
-          <label className="row" style={{ fontWeight: 400, margin: 0 }}>
-            <input type="radio" style={{ width: "auto" }} checked={route === "ADOPTED"} onChange={() => setRoute("ADOPTED")} /> Қабул қилинган НҲҲ
+          <label className="check">
+            <input type="radio" checked={route === "ADOPTED"} onChange={() => setRoute("ADOPTED")} /> Қабул қилинган НҲҲ
           </label>
-          <label className="row" style={{ fontWeight: 400, margin: 0 }}>
-            <input type="radio" style={{ width: "auto" }} checked={route === "DRAFT"} onChange={() => setRoute("DRAFT")} /> НҲҲ лойиҳаси
+          <label className="check">
+            <input type="radio" checked={route === "DRAFT"} onChange={() => setRoute("DRAFT")} /> НҲҲ лойиҳаси
           </label>
         </div>
         <div className="grid-2">
@@ -73,10 +73,10 @@ function NewDocument() {
         <div><label htmlFor="title">Номи</label><input id="title" value={meta.title} onChange={set("title")} /></div>
         <p className="muted small">Бўш қолган майдонларни Claude ҳужжат матнидан тўлдиради.</p>
 
-        <nav className="tabs">
-          <a href="#" className={`tab ${mode === "text" ? "active" : ""}`} onClick={(e) => { e.preventDefault(); setMode("text"); }}>Матн</a>
-          <a href="#" className={`tab ${mode === "pdf" ? "active" : ""}`} onClick={(e) => { e.preventDefault(); setMode("pdf"); }}>PDF файл</a>
-        </nav>
+        <div className="tabs" role="tablist">
+          <button type="button" role="tab" aria-selected={mode === "text"} className={mode === "text" ? "on" : undefined} onClick={() => setMode("text")}>Матн</button>
+          <button type="button" role="tab" aria-selected={mode === "pdf"} className={mode === "pdf" ? "on" : undefined} onClick={() => setMode("pdf")}>PDF файл</button>
+        </div>
         {mode === "text" ? (
           <div>
             <label htmlFor="text">Ҳужжатнинг тўлиқ матни</label>
@@ -90,7 +90,7 @@ function NewDocument() {
         )}
         {error && <div className="notice error">{error}</div>}
         <div className="row">
-          <button className="btn" disabled={busy}>{busy ? "Юборилмоқда…" : "Қўшиш ва AI қораламасини ёзиш"}</button>
+          <button className="btn lg" disabled={busy}>{busy ? "Юборилмоқда…" : "Қўшиш ва AI қораламасини ёзиш"}</button>
         </div>
       </form>
     </div>

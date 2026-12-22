@@ -4,83 +4,95 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { api } from "@/lib/api";
 import { isEditor, useAuth } from "@/lib/auth";
-import { PASSPORT_LABELS } from "@/lib/format";
 import { DEMO } from "@/lib/demo";
-import type { Detailed, DocumentDetail } from "@/lib/types";
+import { PASSPORT_LABELS } from "@/lib/format";
+import type { Detailed, DocumentDetail, Route } from "@/lib/types";
 
-export function DetailedBody({ detailed }: { detailed: Detailed }) {
+/** The detailed summary as a sheet of paper with a margin: section numbers sit in the margin. */
+export function DetailedBody({ detailed, route, editHref }: { detailed: Detailed; route: Route; editHref?: string }) {
   return (
-    <>
-      <dl className="passport card">
+    <article className="paper">
+      <header className="paper-head">
+        <div className="row">
+          <h2>Батафсил хулоса</h2>
+          <span className="spacer" />
+          {editHref && <Link className="btn sub sm" href={editHref}>Таҳрирлаш</Link>}
+        </div>
+        <p>{route === "DRAFT" ? "НҲҲ лойиҳаси · паспорт ва 9 бўлим" : "Қабул қилинган НҲҲ · паспорт ва 9 бўлим"}</p>
+      </header>
+      <dl className="passport">
         {Object.entries(detailed.passport)
           .filter(([, v]) => v)
           .map(([k, v]) => (
             <div key={k} style={{ display: "contents" }}>
               <dt>{PASSPORT_LABELS[k] || k}</dt>
-              <dd>{v.startsWith("http") ? <a href={v} target="_blank" rel="noreferrer">{v}</a> : v}</dd>
+              <dd>
+                {v.startsWith("http") ? (
+                  <a href={v} target="_blank" rel="noreferrer">{v.replace(/^https?:\/\//, "")}</a>
+                ) : (
+                  v
+                )}
+              </dd>
             </div>
           ))}
       </dl>
       {detailed.sections.map((s, i) => (
-        <section key={s.key} className="section">
-          <h2>
-            {i + 1}. {s.title}
-          </h2>
+        <section key={s.key}>
+          <h3>
+            <span className="no">{i + 1}</span>
+            {s.title}
+          </h3>
           {s.paragraphs.map((p, j) => (
             <p key={j}>{p}</p>
           ))}
         </section>
       ))}
-    </>
+    </article>
   );
 }
 
-/** The detailed summary needs a paid plan, so it is loaded with the user's token. */
-export default function DetailedView({ docId, demoDetailed = null }: { docId: number; demoDetailed?: Detailed | null }) {
+export default function DetailedView({ docId, route, demoDetailed = null }: { docId: number; route: Route; demoDetailed?: Detailed | null }) {
   const { user, ready } = useAuth();
   const [doc, setDoc] = useState<DocumentDetail | null>(null);
 
   useEffect(() => {
-    if (!ready || !user) return;
+    if (DEMO || !ready || !user) return;
     api<DocumentDetail>(`/documents/${docId}`).then(setDoc).catch(() => setDoc(null));
   }, [docId, user, ready]);
 
   if (DEMO) {
     if (!demoDetailed) return null;
     return (
-      <div>
-        <h2 style={{ marginTop: 8 }}>Батафсил хулоса</h2>
-        <p className="muted small">Демода батафсил хулоса ҳамма учун очиқ; платформада у пулли тарифларда очилади.</p>
-        <DetailedBody detailed={demoDetailed} />
-      </div>
+      <>
+        <p className="muted small" style={{ margin: "28px 0 10px" }}>
+          Демода батафсил хулоса ҳамма учун очиқ; платформада у «Профессионал» ва «Корпоратив» тарифларида очилади.
+        </p>
+        <DetailedBody detailed={demoDetailed} route={route} />
+      </>
     );
   }
   if (!ready) return null;
   if (doc?.detailed) {
     return (
-      <div>
-        <div className="row" style={{ marginTop: 8 }}>
-          <h2 style={{ margin: 0 }}>Батафсил хулоса</h2>
-          <span className="spacer" />
-          {isEditor(user) && doc.summary_id && (
-            <Link className="btn ghost sm" href={`/admin/xulosa/${doc.summary_id}`}>Таҳрирлаш</Link>
-          )}
-        </div>
-        <DetailedBody detailed={doc.detailed} />
-      </div>
+      <DetailedBody
+        detailed={doc.detailed}
+        route={route}
+        editHref={isEditor(user) && doc.summary_id ? `/admin/xulosa/${doc.summary_id}` : undefined}
+      />
     );
   }
   return (
-    <div className="card lock">
+    <section className="card lock">
       <h2>Батафсил хулоса</h2>
-      <p className="muted">
-        Паспорт ва 9 бўлимли батафсил хулоса: мажбуриятлар, хавфлар, нима қилиш керак, GR учун имконият.
+      <p className="muted" style={{ maxWidth: "52ch", margin: "0 auto 18px" }}>
+        Паспорт ва тўққиз бўлим: ҳуқуқий оқибатлар, мажбуриятлар, хавфлар, GR позицияси ва аниқ ҳаракатлар.
+        «Профессионал» ва «Корпоратив» тарифларида очилади.
       </p>
       {user ? (
-        <p>«Профессионал» ёки «Корпоратив» тарифида очилади. Тарифни улаш учун администраторга мурожаат қилинг.</p>
+        <p className="small muted">Тарифни улаш учун администраторга мурожаат қилинг.</p>
       ) : (
         <Link className="btn" href={`/kirish?next=/hujjat/${docId}`}>Кириш</Link>
       )}
-    </div>
+    </section>
   );
 }
