@@ -13,7 +13,7 @@ const EXAMPLES = [
   "Ўзини ўзи банд қилганлар учун қандай ўзгаришлар таклиф этилмоқда?",
 ];
 
-export default function AskBox() {
+export default function AskBox({ docHref = (id: number) => `/hujjat/${id}` }: { docHref?: (id: number) => string } = {}) {
   const { user } = useAuth();
   const [question, setQuestion] = useState("");
   const [deep, setDeep] = useState(false);
@@ -93,7 +93,7 @@ export default function AskBox() {
               {result.sources.map((s) => (
                 <div key={s.n} className={`source ${s.route === "DRAFT" ? "draft" : ""}`}>
                   <strong>[{s.n}]</strong>{" "}
-                  <Link href={`/hujjat/${s.document_id}`}>
+                  <Link href={docHref(s.document_id)}>
                     {s.kind} {s.number}
                   </Link>{" "}
                   <span className="muted small">

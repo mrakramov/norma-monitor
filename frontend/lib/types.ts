@@ -18,6 +18,9 @@ export interface User {
   sectors: Sector[];
   sector_limit: number;
   can_read_detailed: boolean;
+  telegram_id?: number | null;
+  telegram_username?: string;
+  notify_telegram?: boolean;
 }
 
 export interface DocumentCard {

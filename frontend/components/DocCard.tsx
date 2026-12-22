@@ -21,10 +21,10 @@ const kindLabel = (d: DocumentCard) =>
   d.route === "DRAFT" ? d.kind || "Лойиҳа" : [d.kind, d.number].filter(Boolean).join(", ");
 
 /** Card in the grid of the list page (like the prototype's "Реал ҳужжатлар"). */
-export default function DocCard({ doc }: { doc: DocumentCard }) {
+export default function DocCard({ doc, href }: { doc: DocumentCard; href?: string }) {
   const draft = doc.route === "DRAFT";
   return (
-    <Link href={`/hujjat/${doc.id}`} className={`doc-card ${draft ? "draft" : "adopted"}`}>
+    <Link href={href ?? `/hujjat/${doc.id}`} className={`doc-card ${draft ? "draft" : "adopted"}`}>
       <div>
         <span className={`kind-pill ${draft ? "draft" : ""}`}>{kindLabel(doc)}</span>
       </div>
@@ -43,10 +43,10 @@ export default function DocCard({ doc }: { doc: DocumentCard }) {
 }
 
 /** Row in a news column: a line on the left shows draft (dashed) or adopted (solid). */
-export function Story({ doc }: { doc: DocumentCard }) {
+export function Story({ doc, href }: { doc: DocumentCard; href?: string }) {
   const draft = doc.route === "DRAFT";
   return (
-    <Link href={`/hujjat/${doc.id}`} className={`story ${draft ? "draft" : ""}`}>
+    <Link href={href ?? `/hujjat/${doc.id}`} className={`story ${draft ? "draft" : ""}`}>
       <div className="meta">
         <RouteBadge route={doc.route} />
         <span>{kindLabel(doc)}</span>

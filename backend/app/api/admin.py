@@ -109,14 +109,34 @@ def update_summary(summary_id: int, body: SummaryEditIn, editor: User = Depends(
     return edit_summary(db, s, editor, body.detailed, body.short, body.notes)
 
 
+def _publish_telegram(doc_id: int) -> None:
+    from app.telegram.notify import publish_to_telegram
+
+    db = SessionLocal()
+    try:
+        publish_to_telegram(db, doc_id)
+    finally:
+        db.close()
+
+
 @router.post("/summaries/{summary_id}/approve", response_model=SummaryAdminOut)
-def approve(summary_id: int, body: ApproveIn, editor: User = Depends(editor_user), db: Session = Depends(get_db)):
+def approve(
+    summary_id: int,
+    body: ApproveIn,
+    tasks: BackgroundTasks,
+    editor: User = Depends(editor_user),
+    db: Session = Depends(get_db),
+):
     s = _summary(db, summary_id)
     if s.status != SummaryStatus.DRAFT:
         raise HTTPException(status.HTTP_409_CONFLICT, "Фақат қоралама тасдиқланади")
     if validate.has_errors(s.issues) and not body.force:
         raise HTTPException(422, "Хулосада намуна қоидаларига зид хатолар бор")
-    return approve_summary(db, s, editor)
+    first_publication = s.document.status != DocStatus.PUBLISHED
+    result = approve_summary(db, s, editor)
+    if first_publication:  # corrections of a published summary are not re-sent
+        tasks.add_task(_publish_telegram, s.document_id)
+    return result
 
 
 @router.post("/summaries/{summary_id}/reject", response_model=SummaryAdminOut)

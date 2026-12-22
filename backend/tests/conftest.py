@@ -135,3 +135,10 @@ def register(client, email="admin@test.uz", password="password123"):
     r = client.post("/api/auth/register", json={"email": email, "password": password, "full_name": "Test"})
     assert r.status_code == 201, r.text
     return {"Authorization": f"Bearer {r.json()['access_token']}"}, r.json()["user"]
+
+
+DECREE_TEXT = """Ўзбекистон Республикаси Президентининг қарори
+Давлат харидлари экспертизаси тўғрисида
+1. Йирик давлат харидларининг техник топшириқлари Марказда экспертизадан ўтказилсин.
+2. Экспертиза 2026 йил 15 декабрдан бошлансин.
+"""

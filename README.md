@@ -21,6 +21,33 @@ cd backend && python -m app.cli export-demo ../frontend/public/demo
 cd ../frontend && NEXT_PUBLIC_DEMO=1 NEXT_PUBLIC_BASE_PATH=/norma-monitor npm run build   # natija: out/
 ```
 
+## Telegram bot va Mini App
+
+Botning asosiy interfeysi Mini App: Telegram ichida ochiladigan ilova (`/tg`). Unda to'rtta bo'lim bor: soha bo'yicha lenta, barcha xulosalar, savol-javob va soha tanlash.
+
+- **Kirish.** Mini App ochilganda Telegram yuborgan `initData` backend'da bot tokeni bilan tekshiriladi (`POST /api/auth/telegram`). Har bir Telegram foydalanuvchisiga bitta hisob ochiladi, parol kerak emas.
+- **Mavzu.** Ilova Telegram'ning yorug' yoki qorong'i mavzusiga o'zi moslashadi.
+- **Havolalar.** `t.me/<bot>?startapp=doc_12` havolasi Mini App'ni to'g'ridan-to'g'ri 12-hujjatda ochadi.
+- **Bot buyruqlari:**
+  - `/start` — Mini App tugmasini beradi;
+  - `/yangi` — so'nggi xulosalar;
+  - `/obuna` — xabarnomalarni yoqish yoki o'chirish.
+
+  Oddiy matn yozilsa, savol sifatida qabul qilinadi va javob manbalar bilan qaytadi.
+- **Xabarnoma.** Muharrir xulosani tasdiqlaganda shu sohani tanlagan foydalanuvchilarga xabar boradi. Kanal sozlangan bo'lsa, Telegram posti kanalga ham chiqadi.
+
+### Sozlash
+
+1. @BotFather → `/newbot` → olingan tokenni `.env` dagi `TELEGRAM_BOT_TOKEN` ga, bot nomini `TELEGRAM_BOT_USERNAME` ga yozing.
+2. @BotFather → `/mybots` → bot → **Bot Settings → Configure Mini App → Enable Mini App** → manzilni kiriting:
+   - hozircha demo: `https://mrakramov.github.io/norma-monitor/tg/` (20 ta real xulosa, kirishsiz);
+   - server tayyor bo'lganda: `https://<domen>/tg`.
+3. `.env` dagi `TELEGRAM_WEBAPP_URL` ga ham shu manzilni yozing.
+4. Botni ishga tushiring: `cd backend && python -m app.telegram.bot`. Bot polling rejimida ishlaydi, shuning uchun ochiq server shart emas. Docker'da u `bot` servisi sifatida ishlaydi.
+5. Ixtiyoriy: botni kanalga admin qiling va `TELEGRAM_CHANNEL_ID` ni yozing.
+
+Mini App'ni oddiy brauzerda ham ochish mumkin (`http://localhost:3000/tg`). Bunda u ochiq ma'lumotlar bilan ishlaydi, sinash uchun qulay.
+
 ## Qanday ishlaydi
 
 ```

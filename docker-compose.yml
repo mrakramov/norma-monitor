@@ -33,6 +33,16 @@ services:
     depends_on:
       - api
 
+  bot:
+    build: ./backend
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://norma:${POSTGRES_PASSWORD:-norma}@db:5432/norma
+    command: ["python", "-m", "app.telegram.bot"]
+    restart: unless-stopped
+    depends_on:
+      - api
+
   web:
     build:
       context: ./frontend

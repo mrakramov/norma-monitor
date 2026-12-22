@@ -31,6 +31,9 @@ class UserOut(ORM):
     sectors: list[SectorOut]
     sector_limit: int = 0
     can_read_detailed: bool = False
+    telegram_id: int | None = None
+    telegram_username: str = ""
+    notify_telegram: bool = True
 
 
 class RegisterIn(BaseModel):
@@ -49,6 +52,15 @@ class TokenOut(BaseModel):
     access_token: str
     token_type: str = "bearer"
     user: UserOut
+    start_param: str = ""  # Mini App deep link, e.g. "doc_12"
+
+
+class TelegramAuthIn(BaseModel):
+    init_data: str = Field(min_length=10, max_length=4096)
+
+
+class NotificationsIn(BaseModel):
+    telegram: bool
 
 
 class SectorsIn(BaseModel):

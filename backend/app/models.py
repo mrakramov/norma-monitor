@@ -119,6 +119,8 @@ class User(Base):
     plan: Mapped[Plan] = mapped_column(Enum(Plan, name="plan"), default=Plan.FREE)
     plan_until: Mapped[date | None] = mapped_column(Date)
     telegram_id: Mapped[int | None] = mapped_column(BigInteger, unique=True)
+    telegram_username: Mapped[str] = mapped_column(String(100), default="")
+    notify_telegram: Mapped[bool] = mapped_column(Boolean, default=True)
     is_active: Mapped[bool] = mapped_column(Boolean, default=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
 

@@ -32,7 +32,7 @@ function demoFilter(docs: DemoDoc[], q: string, sector: string, route: string) {
   );
 }
 
-export default function DocumentBrowser() {
+export default function DocumentBrowser({ docHref }: { docHref?: (id: number) => string } = {}) {
   const params = useSearchParams();
   const router = useRouter();
   const path = usePathname();
@@ -176,7 +176,7 @@ export default function DocumentBrowser() {
           </div>
           <div className="cards">
             {items.map((d) => (
-              <DocCard key={d.id} doc={d} />
+              <DocCard key={d.id} doc={d} href={docHref?.(d.id)} />
             ))}
           </div>
           {items.length < total && (

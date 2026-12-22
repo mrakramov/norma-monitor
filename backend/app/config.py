@@ -39,6 +39,16 @@ class Settings(BaseSettings):
     plan_pro_questions_per_day: int = 100
     plan_corporate_questions_per_day: int = 500
 
+    # --- Telegram (bot + Mini App) ---
+    telegram_bot_token: str = ""
+    telegram_bot_username: str = ""  # without @, for t.me links
+    # HTTPS address of the Mini App, e.g. https://normamonitor.uz/tg
+    telegram_webapp_url: str = ""
+    # Channel for approved summaries: @channel_name or -100...; empty = off
+    telegram_channel_id: str = ""
+    # How old Mini App login data may be (seconds)
+    telegram_auth_max_age: int = 24 * 3600
+
     # --- Collectors ---
     # Comma-separated listing pages to discover new documents from.
     lex_discovery_urls: str = ""
